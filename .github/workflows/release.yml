@@ -1,0 +1,75 @@
+name: Build and release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Version
+        id: version
+        shell: pwsh
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if ($env:TAG -match '^v?(\d+\.\d+\.\d+)') { $v = $Matches[1]; $name = $env:TAG }
+          else { $v = '0.0.0'; $name = "dev-$($env:GITHUB_SHA.Substring(0,7))" }
+          "number=$v" >> $env:GITHUB_OUTPUT
+          "name=$name" >> $env:GITHUB_OUTPUT
+
+      - name: Publish (needs .NET 10 Desktop Runtime)
+        run: dotnet publish src/TURZX.ASCT.Gilden -c Release -f net10.0-windows -r win-x64 -p:Version=${{ steps.version.outputs.number }} -p:SelfContained=false -p:PublishSingleFile=true -p:DebugType=none -o out/framework
+
+      - name: Publish (standalone single exe)
+        run: dotnet publish src/TURZX.ASCT.Gilden -c Release -f net10.0-windows -r win-x64 -p:Version=${{ steps.version.outputs.number }} -p:SelfContained=true -p:PublishSingleFile=true -p:DebugType=none -o out/standalone
+
+      - name: Start test
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory game | Out-Null
+          "<2026-12-29T09:00:00Z> test" | Set-Content game/Game.log
+          $p = Start-Process out/framework/TURZX.ASCT.Gilden.exe -ArgumentList '--no-browser','--port','8699','--data',"$pwd/data",'--game',"$pwd/game" -PassThru
+          Start-Sleep 8
+          $s = Invoke-RestMethod http://localhost:8699/api/state
+          Stop-Process -Id $p.Id
+          if (-not $s.found -or $s.factions.Count -ne 3) { throw 'unexpected state' }
+
+      - name: Pack
+        shell: pwsh
+        env:
+          NAME: ${{ steps.version.outputs.name }}
+        run: |
+          New-Item -ItemType Directory dist | Out-Null
+          foreach ($d in 'framework', 'standalone') {
+            Copy-Item README.md, README.en.md, LICENSE, THIRD-PARTY-NOTICES.md "out/$d"
+          }
+          Compress-Archive -Path out/framework/* -DestinationPath "dist/TURZX-ASCT-Gilden-$env:NAME-win-x64.zip"
+          Compress-Archive -Path out/standalone/* -DestinationPath "dist/TURZX-ASCT-Gilden-$env:NAME-win-x64-standalone.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TURZX-ASCT-Gilden-${{ steps.version.outputs.name }}
+          path: dist/*.zip
+
+      - name: Attach to release
+        if: github.event_name == 'release'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload $env:TAG (Get-ChildItem dist/*.zip) --clobber

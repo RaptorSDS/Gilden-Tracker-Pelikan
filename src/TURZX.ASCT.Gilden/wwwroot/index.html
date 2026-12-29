@@ -1,0 +1,58 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gilden-Tracker: MISC Pelican</title><style>
+:root{color-scheme:dark;--bg:#0e161d;--card:#17232d;--line:#2a3a47;--text:#e6edf2;--dim:#9db0bf;--acc:#f0b040;--ok:#62c98d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:24px 16px 48px}h1{font-size:1.6rem;margin:0}h2{font-size:1.1rem;margin:32px 0 10px}
+.dim{color:var(--dim)}.small{font-size:.875rem}#banner{margin:16px 0;padding:12px 16px;border-radius:8px;background:var(--card);border:1px solid var(--line)}
+#banner.ready{border-color:var(--ok)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}.card h3{margin:0;font-size:1rem}
+.big{font-size:2rem;font-weight:600;font-variant-numeric:tabular-nums}.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0 10px}
+.bar i{display:block;height:100%;background:var(--acc)}.bar.ok i{background:var(--ok)}
+button{font:inherit;font-size:.875rem;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
+button:hover{border-color:var(--acc)}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+form{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}input{font:inherit;width:7em;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:500;font-size:.875rem}.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}a{color:var(--acc)}
+</style></head><body><main>
+<h1>Dein Weg zum MISC Pelican</h1><div id="status" class="dim small" role="status">Lade …</div>
+<div id="banner"></div><div class="cards" id="cards"></div>
+<h2>Weitere Gilden</h2><div class="scroll" id="others"></div>
+<h2>Offene Gildenaufträge</h2><div id="open"></div>
+<h2>Was noch fehlt</h2><p class="dim small">Route laut Guide, gerechnet ab deinem jetzigen Stand.</p><div class="scroll" id="plan"></div>
+<h2>Gezählte Aufträge</h2><p class="dim small">Die Rufwerte stammen aus den Spieldaten. „geschätzt“ heißt: Der Auftrag fehlt dort noch. Kennst du den Wert, trag ihn ein, er gilt dann für alle Aufträge dieses Typs. Ein leeres Feld stellt den alten Wert wieder her.</p><div class="scroll" id="history"></div>
+<h2>Sicherung</h2><p class="small">Jeder gezählte Auftrag wird sofort gespeichert und bleibt erhalten, auch wenn Game.log oder LogBackups gelöscht werden. Dazu gibt es eine Kopie pro Tag, die letzten 14 bleiben liegen.</p>
+<p class="dim small" id="saved"></p><p><button id="export">Stand exportieren</button> <button id="import">Stand importieren</button><input type="file" id="file" accept=".json" hidden></p>
+<p class="dim small">Route: <a href="https://citizen-starter-guide.com/misc-pelican-how-to-get-it/" target="_blank" rel="noreferrer">Citizen Starter Guide</a>. Rufwerte und Ränge: <a href="https://scmdb.net/" target="_blank" rel="noreferrer">SCMDB</a>, Datenstand 5.0.0-live.13486822. Das Tool liest nur Game.log und LogBackups, ändert nichts am Spiel und sendet nichts ins Netz. Inoffizielles, unabhängiges Projekt, weder unterstützt noch empfohlen von Roberts Space Industries oder Cloud Imperium Games.</p>
+</main><script>
+const $=i=>document.getElementById(i),E=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";"),N=n=>n.toLocaleString("de-DE");
+const G={mg:"Mercenary",itg:"Transport",urw:"Resource Workers",aos:"Science"};const D=t=>new Date(t).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});let last="",editing=false,S;
+async function post(path,key,value){const r=await fetch(path,{method:"POST",headers:{"X-ASCT":"1"},body:JSON.stringify({key,value}).replace(/[^\x00-\x7f]/g,c=>"\\u"+c.charCodeAt().toString(16).padStart(4,"0"))});
+ if(!r.ok)alertText("Wert wurde nicht übernommen.");editing=false;last="";load()}
+function alertText(t){$("status").textContent=t}
+function edit(btn,path,key,value,hint){editing=true;const f=document.createElement("form");
+ f.innerHTML=`<input type="number" min="0" aria-label="${E(hint)}" value="${value??""}"><button>Speichern</button><button type="button">Abbrechen</button>`;
+ f.onsubmit=e=>{e.preventDefault();post(path,key,f.firstChild.value===""?null:f.firstChild.valueAsNumber)};f.lastChild.onclick=()=>{editing=false;last="";load()};btn.replaceWith(f);f.firstChild.focus()}
+function rep(x){return (x.guildRep==null?"unbekannt":"+"+N(x.guildRep))+(x.estimated&&x.guildRep!=null?' <span class="dim small">geschätzt</span>':x.own?' <span class="dim small">von dir</span>':"")}
+function render(s){S=s;
+ $("banner").className=s.ready&&!s.done?"ready":"";
+ $("banner").innerHTML=s.done?"<b>Pelican-Auftrag erledigt.</b> Das Schiff steht an deinem Heimatort.":s.ready?`<b>Der Pelican-Auftrag sollte jetzt frei sein.</b> „${E(s.finalTitle)}“ liegt in einer Gildenhalle auf Nyx I am Mercenary-Guild-Brett unter Intra-System. Werkzeug bergen und in Levski bei Teach's Ship Shop abgeben.`
+ :`Sobald alle drei Ziele erreicht sind, wird „${E(s.finalTitle)}“ frei. Noch etwa <b>${[...s.plan.fight,...s.plan.haul].reduce((a,x)=>a+x.runs,0)} Aufträge</b>.`;
+ $("cards").innerHTML=s.factions.map(f=>{const ok=f.value>=f.goal;return `<section class="card"><h3>${E(f.name)}</h3><div><span class="big">${N(f.value)}</span> <span class="dim">von ${N(f.goal)}</span></div>
+ <div class="bar${ok?" ok":""}" role="progressbar" aria-label="${E(f.name)}" aria-valuemin="0" aria-valuemax="${f.goal}" aria-valuenow="${Math.min(f.value,f.goal)}"><i style="width:${Math.min(100,f.value/f.goal*100)}%"></i></div>
+ <div>Rang: ${E(f.rank)}</div><div class="dim small">${ok?"Ziel erreicht":`Ziel: ${E(f.goalRank)}, noch ${N(f.goal-f.value)}`}${!ok&&f.next&&f.nextAt<f.goal?`<br>Nächster Rang: ${E(f.next)}, noch ${N(f.nextAt-f.value)}`:""}${f.corrected?`<br>Von dir eingetragen am ${D(f.corrected)}`:""}</div>
+ <p style="margin:10px 0 0"><button data-f="${f.id}">Stand korrigieren</button></p></section>`}).join("");
+ $("others").innerHTML=`<table><tr><th>Gilde</th><th class="n">Ruf</th><th>Rang</th><th>Nächster Rang</th><th></th></tr>${s.others.map(f=>`<tr><td>${E(f.name)}</td><td class="n">${N(f.value)}</td><td>${E(f.rank)}</td><td>${f.next?`${E(f.next)}, noch ${N(f.nextAt-f.value)}`:"höchster Rang"}</td><td class="n"><button data-f="${f.id}">Stand korrigieren</button></td></tr>`).join("")}</table>`;
+ $("saved").textContent="Ordner: "+s.saved.folder+(s.saved.backup?", letzte Tageskopie: "+s.saved.backup:"");
+ $("open").innerHTML=s.open.length?`<div class="scroll"><table><tr><th>Auftrag</th><th class="n">Gilde</th><th class="n">Hockrow</th></tr>${s.open.map(x=>`<tr><td>${E(x.title||x.contract)}</td><td class="n">${G[x.guild]||""} ${rep(x)}</td><td class="n">${x.hockrowRep?"+"+N(x.hockrowRep):""}</td></tr>`).join("")}</table></div>`:'<p class="dim">Gerade keiner angenommen.</p>';
+ const p=(t,l)=>l.map((x,i)=>`<tr><td>${i?"":t}</td><td class="n">${x.runs} ×</td><td>${E(x.title)}<div class="dim small">${E(x.tab)}</div></td><td>${E(x.pays)}</td></tr>`).join("");
+ $("plan").innerHTML=s.plan.fight.length+s.plan.haul.length?`<table><tr><th>Brett</th><th class="n">Anzahl</th><th>Auftrag</th><th>Ruf je Auftrag</th></tr>${p("Mercenary Guild",s.plan.fight)}${p("Transport Guild",s.plan.haul)}</table>`:"<p>Nichts mehr, alle Ziele sind erreicht.</p>";
+ $("history").innerHTML=s.history.length?`<table><tr><th>Wann</th><th>Auftrag</th><th>Gilde</th><th class="n">Gildenruf</th><th class="n">Hockrow</th><th></th></tr>${s.history.map((x,i)=>`<tr><td style="white-space:nowrap">${D(x.completed)}</td><td>${E(x.title||x.contract)}</td><td>${G[x.guild]||""}</td><td class="n">${rep(x)}</td><td class="n">${x.hockrowRep?"+"+N(x.hockrowRep):""}</td><td class="n">${x.estimated||x.own?`<button data-h="${i}">Ändern</button>`:""}</td></tr>`).join("")}</table>`:'<p class="dim">Noch keine Gildenaufträge gefunden.</p>'}
+document.onclick=e=>{const b=e.target;if(b.dataset?.f){const f=[...S.factions,...S.others].find(x=>x.id==b.dataset.f);edit(b,"/api/value",f.id,f.value,"Aktueller Ruf "+f.name)}
+ else if(b.dataset?.h){const h=S.history[b.dataset.h];edit(b,"/api/reward",h.contract,h.guildRep,"Gildenruf für "+h.title)}};
+$("export").onclick=async()=>{const a=document.createElement("a");a.href=URL.createObjectURL(await(await fetch("/api/export")).blob());a.download="gilden-stand-"+new Date().toLocaleDateString("sv")+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$("import").onclick=()=>$("file").click();
+$("file").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const body=(await f.text()).replace(/[^\x00-\x7f]/g,c=>"\\u"+c.charCodeAt().toString(16).padStart(4,"0"));
+ const r=await fetch("/api/import",{method:"POST",headers:{"X-ASCT":"1"},body});last="";await load();$("saved").textContent=r.ok?"Import fertig. Der vorherige Stand liegt als vor-import.json im Ordner Sicherung.":"Import fehlgeschlagen: Die Datei ist kein exportierter Stand."};
+async function load(){try{const t=await(await fetch("/api/state")).text();if(editing)return;const s=JSON.parse(t);$("status").textContent=s.status;if(t!==last){last=t;render(s)}}catch{alertText("Tool läuft nicht mehr. Starte es neu.")}}
+load();setInterval(load,2000);
+</script></body></html>

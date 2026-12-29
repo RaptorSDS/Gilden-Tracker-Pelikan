@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <Product>TURZX ASCT Gilden-Tracker</Product>
+    <Authors>Tobias (RaptorSDS)</Authors>
+    <Copyright>Copyright (c) 2026 Tobias (RaptorSDS). PolyForm Noncommercial 1.0.0</Copyright>
+    <Version Condition="'$(Version)' == ''">1.1.0</Version>
+    <AssemblyTitle>TURZX ASCT Gilden-Tracker</AssemblyTitle>
+    <Description>Guild reputation tracker for Star Citizen (unofficial)</Description>
+  </PropertyGroup>
+</Project>
