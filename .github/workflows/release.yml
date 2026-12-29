@@ -58,12 +58,12 @@ jobs:
           foreach ($d in 'framework', 'standalone') {
             Copy-Item README.md, README.en.md, LICENSE, THIRD-PARTY-NOTICES.md "out/$d"
           }
-          Compress-Archive -Path out/framework/* -DestinationPath "dist/TURZX-ASCT-Gilden-$env:NAME-win-x64.zip"
-          Compress-Archive -Path out/standalone/* -DestinationPath "dist/TURZX-ASCT-Gilden-$env:NAME-win-x64-standalone.zip"
+          Compress-Archive -Path out/framework/* -DestinationPath "dist/Gilden-Tracker-Pelikan-$env:NAME-win-x64.zip"
+          Compress-Archive -Path out/standalone/* -DestinationPath "dist/Gilden-Tracker-Pelikan-$env:NAME-win-x64-standalone.zip"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: TURZX-ASCT-Gilden-${{ steps.version.outputs.name }}
+          name: Gilden-Tracker-Pelikan-${{ steps.version.outputs.name }}
           path: dist/*.zip
 
       - name: Attach to release

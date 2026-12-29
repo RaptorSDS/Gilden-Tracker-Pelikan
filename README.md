@@ -1,4 +1,4 @@
-# TURZX ASCT Gilden-Tracker
+# Gilden-Tracker Pelikan
 
 🇩🇪 Deutsch · 🇬🇧 [English version](README.en.md)
 

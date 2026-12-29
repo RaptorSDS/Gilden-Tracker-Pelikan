@@ -16,7 +16,7 @@ static class Tray
         using var menu = new ContextMenuStrip();
         _ = menu.Handle;   // created here so that the tracker's thread can hand messages over
         using Icon icon = DrawIcon();
-        using var tray = new NotifyIcon { Icon = icon, Text = "ASCT Gilden-Tracker", ContextMenuStrip = menu, Visible = true };
+        using var tray = new NotifyIcon { Icon = icon, Text = "Gilden-Tracker Pelikan", ContextMenuStrip = menu, Visible = true };
         menu.Items.Add("Anzeigen", null, (_, _) => openPage());
         var auto = new ToolStripMenuItem("Mit Windows starten") { Checked = Autostart() };
         auto.Click += (_, _) => { SetAutostart(!auto.Checked); auto.Checked = Autostart(); };

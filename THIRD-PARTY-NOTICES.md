@@ -1,6 +1,6 @@
 # Third-party notices / Fremdteile
 
-TURZX ASCT Gilden-Tracker (Copyright (c) 2026 Tobias, GitHub: RaptorSDS) is licensed under the PolyForm
+Gilden-Tracker Pelikan (Copyright (c) 2026 Tobias, GitHub: RaptorSDS) is licensed under the PolyForm
 Noncommercial License 1.0.0 (see `LICENSE`). The parts listed below come from other sources; the PolyForm license
 of this project does not apply to them.
 
