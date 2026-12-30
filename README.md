@@ -41,7 +41,7 @@ siehe [Lizenz](#lizenz).
 ## Wie genau ist das?
 
 Weder die Telemetrie noch die Game.log enthalten den Gildenruf. Das Programm erkennt abgeschlossene Aufträge und
-schlägt ihren Ruf in [`gildenruf.csv`](src/TURZX.ASCT.Gilden/gildenruf.csv) nach (300 Aufträge, Datenstand 5.0.0-live.13486822).
+schlägt ihren Ruf in [`gildenruf.csv`](src/TURZX.ASCT.Gilden/gildenruf.csv) nach (355 Aufträge, Datenstand 5.0.0-live.13486822).
 
 - Aufträge, die dort fehlen, sind als „geschätzt“ markiert und lassen sich ändern.
 - Über „Stand korrigieren“ trägst du deinen echten Stand ein, ab dann wird von dort weitergezählt.

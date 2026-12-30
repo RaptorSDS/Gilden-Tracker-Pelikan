@@ -9,7 +9,8 @@ of this project does not apply to them.
 File: `src/TURZX.ASCT.Gilden/gildenruf.csv`
 
 Compiled from the public data of SCMDB (https://scmdb.net/, data version 5.0.0-live.13486822): internal contract
-name, guild reputation and Hockrow Agency reputation of 300 contracts. The underlying game data belongs to Cloud
+name, guild reputation and Hockrow Agency reputation of 355 contracts. Checked against the game data in https://github.com/StarCitizenWiki/scunpacked-data (which
+contracts give guild reputation) and the guides of Citadel and Citizen Starter Guide (amounts of the route). The underlying game data belongs to Cloud
 Imperium Games. SCMDB states no license for its data on its site (checked on 29 December 2026); no rights to the
 data are claimed or granted here.
 

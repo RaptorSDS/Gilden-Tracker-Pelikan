@@ -25,7 +25,7 @@ Options: `--game "D:\StarCitizen\LIVE"` (game folder), `--port`, `--data FOLDER`
 ## Accuracy
 
 Neither the telemetry nor Game.log contains guild reputation. The program recognizes completed contracts and looks up
-their reputation in [`gildenruf.csv`](src/TURZX.ASCT.Gilden/gildenruf.csv) (300 contracts, data 5.0.0-live.13486822).
+their reputation in [`gildenruf.csv`](src/TURZX.ASCT.Gilden/gildenruf.csv) (355 contracts, data 5.0.0-live.13486822).
 Contracts missing there are marked "geschätzt" (estimated) and can be edited. "Stand korrigieren" sets your real value.
 Partly completed Covalex contracts pay only part of the reputation, which the program cannot see. German and English
 game texts are recognized.
