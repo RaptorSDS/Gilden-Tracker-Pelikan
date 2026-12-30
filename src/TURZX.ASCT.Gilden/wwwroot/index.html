@@ -12,13 +12,13 @@ button{font:inherit;font-size:.875rem;color:var(--text);background:transparent;b
 button:hover{border-color:var(--acc)}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 form{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}input{font:inherit;width:7em;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
 .scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--dim);font-weight:500;font-size:.875rem}.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}a{color:var(--acc)}
+th{color:var(--dim);font-weight:500;font-size:.875rem}.grp td{background:var(--card);padding-top:10px}.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}a{color:var(--acc)}
 </style></head><body><main>
 <h1>Dein Weg zum MISC Pelican</h1><div id="status" class="dim small" role="status">Lade …</div>
 <div id="banner"></div><div class="cards" id="cards"></div>
 <h2>Weitere Gilden</h2><div class="scroll" id="others"></div>
 <h2>Offene Gildenaufträge</h2><div id="open"></div>
-<h2>Was noch fehlt</h2><p class="dim small">Route laut Guide, gerechnet ab deinem jetzigen Stand.</p><div class="scroll" id="plan"></div>
+<h2>Was noch fehlt</h2><p class="dim small">Route laut Guide, gerechnet ab deinem jetzigen Stand. Der letzte Auftrag geht meist etwas über das Ziel hinaus.</p><div class="scroll" id="plan"></div>
 <h2>Gezählte Aufträge</h2><p class="dim small">Die Rufwerte stammen aus den Spieldaten. „geschätzt“ heißt: Der Auftrag fehlt dort noch. Kennst du den Wert, trag ihn ein, er gilt dann für alle Aufträge dieses Typs. Ein leeres Feld stellt den alten Wert wieder her.</p><div class="scroll" id="history"></div>
 <h2>Sicherung</h2><p class="small">Jeder gezählte Auftrag wird sofort gespeichert und bleibt erhalten, auch wenn Game.log oder LogBackups gelöscht werden. Dazu gibt es eine Kopie pro Tag, die letzten 14 bleiben liegen.</p>
 <p class="dim small" id="saved"></p><p><button id="export">Stand exportieren</button> <button id="import">Stand importieren</button><input type="file" id="file" accept=".json" hidden></p>
@@ -44,8 +44,10 @@ function render(s){S=s;
  $("others").innerHTML=`<table><tr><th>Gilde</th><th class="n">Ruf</th><th>Rang</th><th>Nächster Rang</th><th></th></tr>${s.others.map(f=>`<tr><td>${E(f.name)}</td><td class="n">${N(f.value)}</td><td>${E(f.rank)}</td><td>${f.next?`${E(f.next)}, noch ${N(f.nextAt-f.value)}`:"höchster Rang"}</td><td class="n"><button data-f="${f.id}">Stand korrigieren</button></td></tr>`).join("")}</table>`;
  $("saved").textContent="Ordner: "+s.saved.folder+(s.saved.backup?", letzte Tageskopie: "+s.saved.backup:"");
  $("open").innerHTML=s.open.length?`<div class="scroll"><table><tr><th>Auftrag</th><th class="n">Gilde</th><th class="n">Hockrow</th></tr>${s.open.map(x=>`<tr><td>${E(x.title||x.contract)}</td><td class="n">${G[x.guild]||""} ${rep(x)}</td><td class="n">${x.hockrowRep?"+"+N(x.hockrowRep):""}</td></tr>`).join("")}</table></div>`:'<p class="dim">Gerade keiner angenommen.</p>';
- const p=(t,l)=>l.map((x,i)=>`<tr><td>${i?"":t}</td><td class="n">${x.runs} ×</td><td>${E(x.title)}<div class="dim small">${E(x.tab)}</div></td><td>${E(x.pays)}</td></tr>`).join("");
- $("plan").innerHTML=s.plan.fight.length+s.plan.haul.length?`<table><tr><th>Brett</th><th class="n">Anzahl</th><th>Auftrag</th><th>Ruf je Auftrag</th></tr>${p("Mercenary Guild",s.plan.fight)}${p("Transport Guild",s.plan.haul)}</table>`:"<p>Nichts mehr, alle Ziele sind erreicht.</p>";
+ const left=id=>{const f=s.factions.find(x=>x.id==id);return Math.max(0,f.goal-f.value)},pay=(x,k)=>`+${N(x.guild*k)} Gilde${x.hockrow?`, +${N(x.hockrow*k)} Hockrow`:""}`;
+ const p=(t,need,l,alt)=>l.length?`<tr class="grp"><td colspan="4"><b>${t}</b>: ${need}${alt?`<div class="dim small">${alt}</div>`:""}</td></tr>`+l.map(x=>`<tr><td class="n">${x.runs} ×</td><td>${E(x.title)}<div class="dim small">${E(x.tab)}</div></td><td>${pay(x,1)}</td><td>${pay(x,x.runs)}</td></tr>`).join(""):"";
+ const mg=left("mg"),hr=left("hockrow"),itg=left("itg"),pts=n=>`noch <b>${N(n)} Punkte</b>`;
+ $("plan").innerHTML=s.plan.fight.length+s.plan.haul.length?`<table><tr><th class="n">Anzahl</th><th>Auftrag</th><th>Ruf je Auftrag</th><th>Zusammen</th></tr>${p("Mercenary Guild",[mg?pts(mg):"Ziel erreicht",hr?`Hockrow Agency ${pts(hr)}`:"Hockrow Agency Ziel erreicht"].join(", "),s.plan.fight)}${p("Transport Guild",pts(itg),s.plan.haul,"Oder nur mit einer Sorte: "+[250,200,150,100].map(v=>`${N(Math.ceil(itg/v))} × ${v} Punkte`).join(", "))}</table>`:"<p>Nichts mehr, alle Ziele sind erreicht.</p>";
  $("history").innerHTML=s.history.length?`<table><tr><th>Wann</th><th>Auftrag</th><th>Gilde</th><th class="n">Gildenruf</th><th class="n">Hockrow</th><th></th></tr>${s.history.map((x,i)=>`<tr><td style="white-space:nowrap">${D(x.completed)}</td><td>${E(x.title||x.contract)}</td><td>${G[x.guild]||""}</td><td class="n">${rep(x)}</td><td class="n">${x.hockrowRep?"+"+N(x.hockrowRep):""}</td><td class="n">${x.estimated||x.own?`<button data-h="${i}">Ändern</button>`:""}</td></tr>`).join("")}</table>`:'<p class="dim">Noch keine Gildenaufträge gefunden.</p>'}
 document.onclick=e=>{const b=e.target;if(b.dataset?.f){const f=[...S.factions,...S.others].find(x=>x.id==b.dataset.f);edit(b,"/api/value",f.id,f.value,"Aktueller Ruf "+f.name)}
  else if(b.dataset?.h){const h=S.history[b.dataset.h];edit(b,"/api/reward",h.contract,h.guildRep,"Gildenruf für "+h.title)}};

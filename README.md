@@ -20,7 +20,7 @@ siehe [Lizenz](#lizenz).
 
 - Ruf und Rang bei Mercenary Guild, Interstellar Transport Guild und Hockrow Agency, dazu United Resource Workers und Academy of Science
 - Meldung nach jedem gezählten Auftrag, und sobald „Tools Stolen from Teach's“ (der Pelican-Auftrag) frei sein sollte
-- Restliche Aufträge auf der Route zum Pelican, gerechnet ab deinem Stand
+- Fehlende Punkte je Gilde und die restlichen Aufträge auf der Route zum Pelican, gerechnet ab deinem Stand
 - Liest beim ersten Start auch die 5.0-Logs aus LogBackups
 - Sicherung: Der Stand bleibt, auch wenn Game.log gelöscht wird
 

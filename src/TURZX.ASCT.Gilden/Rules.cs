@@ -101,7 +101,7 @@ public static class Rules
         return Regex.IsMatch(contract, "MissingPerson") ? 50 : null;
     }
 
-    public record Step(int Runs, string Title, string Tab, string Pays);
+    public record Step(int Runs, string Title, string Tab, int Guild, int Hockrow);
 
     /// <summary>Remaining runs on the guide's route, from the current values.</summary>
     public static (List<Step> Mercenary, List<Step> Transport) Plan(int mg, int hockrow, int itg)
@@ -113,7 +113,7 @@ public static class Rules
                 : mg < 3750 ? ("Retrieve Ransomed Goods", "Global", 200, 400)
                 : ("Shadow Server Virus Upload", "Global", 400, 400);
             mg += g; hockrow += h;
-            Add(fight, t, tab, $"+{g} Gilde, +{h} Hockrow");
+            Add(fight, t, tab, g, h);
         }
         var haul = new List<Step>();
         while (itg < 5050)
@@ -122,14 +122,14 @@ public static class Rules
                 : itg < 2600 ? ("Large Supply Delivery to Planet", "Intra-System, 380–465 SCU", 200)
                 : ("Large Multi-Pickup Construction Run", "Global, 435 SCU", 250);
             itg += g;
-            Add(haul, t, tab, $"+{g} Gilde");
+            Add(haul, t, tab, g, 0);
         }
         return (fight, haul);
 
-        static void Add(List<Step> list, string title, string tab, string pays)
+        static void Add(List<Step> list, string title, string tab, int guild, int hockrow)
         {
             if (list.Count > 0 && list[^1].Title == title) list[^1] = list[^1] with { Runs = list[^1].Runs + 1 };
-            else list.Add(new Step(1, title, tab, pays));
+            else list.Add(new Step(1, title, tab, guild, hockrow));
         }
     }
 }
