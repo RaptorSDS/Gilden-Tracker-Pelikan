@@ -38,9 +38,17 @@ only, nothing is sent to the internet. Questions and bugs: [GitHub issues](../..
 
 ## Sources
 
-[SCMDB](https://scmdb.net/) (reputation per contract, ranks) and
-[Citizen Starter Guide](https://citizen-starter-guide.com/misc-pelican-how-to-get-it/) (goals and route). Details:
-[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+Accessed on 29 and 30 December 2026, data version 5.0.0-live.13486822.
+
+| Source | Used for |
+| --- | --- |
+| [SCMDB](https://scmdb.net/) | Guild and Hockrow reputation per contract, ranks (basis of `gildenruf.csv`) |
+| [Citizen Starter Guide](https://citizen-starter-guide.com/misc-pelican-how-to-get-it/) | Goals and route to the MISC Pelican |
+| [Star Citizen Wiki, scunpacked-data](https://github.com/StarCitizenWiki/scunpacked-data) | Cross-check: which contracts give reputation with which guild (no guild amounts) |
+| [Citadel](https://www.citadelsc.com/en/guides/misc-pelican) | Cross-check: ranks and reputation of the contracts on the route |
+| [timesaver.gg](https://timesaver.gg/blog/star-citizen-nyx-1-guide), [ExpCarry](https://expcarry.com/star-citizen-5-0-guild-contracts-nyx) | Cross-check: ranks and single reputation values (both use SCMDB themselves) |
+
+Details: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## License
 

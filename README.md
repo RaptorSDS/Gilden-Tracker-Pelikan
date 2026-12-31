@@ -72,8 +72,15 @@ Das Ziel `net10.0` baut dasselbe Programm ohne Tray-Symbol, zum Testen auf ander
 
 ## Quellen
 
-- [SCMDB](https://scmdb.net/): Ruf pro Auftrag und Ränge
-- [Citizen Starter Guide](https://citizen-starter-guide.com/misc-pelican-how-to-get-it/): Ziele und Route zum MISC Pelican
+Abgerufen am 29. und 30. Dezember 2026, Datenstand 5.0.0-live.13486822.
+
+| Quelle | Wofür |
+| --- | --- |
+| [SCMDB](https://scmdb.net/) | Gildenruf und Hockrow-Ruf pro Auftrag, Ränge (Grundlage der `gildenruf.csv`) |
+| [Citizen Starter Guide](https://citizen-starter-guide.com/misc-pelican-how-to-get-it/) | Ziele und Route zum MISC Pelican |
+| [Star Citizen Wiki, scunpacked-data](https://github.com/StarCitizenWiki/scunpacked-data) | Gegenprobe: welche Aufträge bei welcher Gilde Ruf geben (ohne Höhe des Gildenrufs) |
+| [Citadel](https://www.citadelsc.com/en/guides/misc-pelican) | Gegenprobe: Ränge und Ruf der Aufträge auf der Route |
+| [timesaver.gg](https://timesaver.gg/blog/star-citizen-nyx-1-guide), [ExpCarry](https://expcarry.com/star-citizen-5-0-guild-contracts-nyx) | Gegenprobe: Ränge und einzelne Rufwerte (beide nutzen selbst SCMDB) |
 
 Vollständige Hinweise: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
