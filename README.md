@@ -22,6 +22,7 @@ siehe [Lizenz](#lizenz).
 - Meldung nach jedem gezählten Auftrag, und sobald „Tools Stolen from Teach's“ (der Pelican-Auftrag) frei sein sollte
 - Fehlende Punkte je Gilde und die restlichen Aufträge auf der Route zum Pelican, gerechnet ab deinem Stand
 - Liest beim ersten Start auch die 5.0-Logs aus LogBackups
+- Version und Link zur neuesten Version auf GitHub im Tray-Menü und auf der Übersicht
 - Sicherung: Der Stand bleibt, auch wenn Game.log gelöscht wird
 
 ## Installation
@@ -30,6 +31,10 @@ siehe [Lizenz](#lizenz).
 2. Das Zip aus den [Releases](../../releases) oder aus dem letzten [Build](../../actions) in einen festen Ordner entpacken.
 3. `TURZX.ASCT.Gilden.exe` starten. Die Übersicht öffnet sich unter http://localhost:8643.
 4. Für die Dauerüberwachung: Rechtsklick auf das Symbol neben der Uhr, „Mit Windows starten“.
+
+**Update:** Die laufende Version steht oben auf der Übersicht und im Menü des Tray-Symbols. Der Link daneben öffnet die
+neueste Version auf GitHub. Das Programm sucht nicht selbst nach Updates. Zum Aktualisieren den Tracker beenden, die exe
+ersetzen und neu starten.
 
 | Option | Bedeutung |
 | --- | --- |

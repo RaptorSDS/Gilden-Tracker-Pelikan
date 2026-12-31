@@ -14,7 +14,7 @@ form{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}input{font:inherit;width
 .scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--dim);font-weight:500;font-size:.875rem}.grp td{background:var(--card);padding-top:10px}.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}a{color:var(--acc)}
 </style></head><body><main>
-<h1>Dein Weg zum MISC Pelican</h1><div id="status" class="dim small" role="status">Lade …</div>
+<h1>Dein Weg zum MISC Pelican</h1><div id="status" class="dim small" role="status">Lade …</div><div class="dim small" id="version"></div>
 <div id="banner"></div><div class="cards" id="cards"></div>
 <h2>Weitere Gilden</h2><div class="scroll" id="others"></div>
 <h2>Offene Gildenaufträge</h2><div id="open"></div>
@@ -34,6 +34,7 @@ function edit(btn,path,key,value,hint){editing=true;const f=document.createEleme
  f.onsubmit=e=>{e.preventDefault();post(path,key,f.firstChild.value===""?null:f.firstChild.valueAsNumber)};f.lastChild.onclick=()=>{editing=false;last="";load()};btn.replaceWith(f);f.firstChild.focus()}
 function rep(x){return (x.guildRep==null?"unbekannt":"+"+N(x.guildRep))+(x.estimated&&x.guildRep!=null?' <span class="dim small">geschätzt</span>':x.own?' <span class="dim small">von dir</span>':"")}
 function render(s){S=s;
+ $("version").innerHTML=`Version ${E(s.version)} · <a href="${E(s.releases)}" target="_blank" rel="noreferrer">Neueste Version auf GitHub</a>`;
  $("banner").className=s.ready&&!s.done?"ready":"";
  $("banner").innerHTML=s.done?"<b>Pelican-Auftrag erledigt.</b> Das Schiff steht an deinem Heimatort.":s.ready?`<b>Der Pelican-Auftrag sollte jetzt frei sein.</b> „${E(s.finalTitle)}“ liegt in einer Gildenhalle auf Nyx I am Mercenary-Guild-Brett unter Intra-System. Werkzeug bergen und in Levski bei Teach's Ship Shop abgeben.`
  :`Sobald alle drei Ziele erreicht sind, wird „${E(s.finalTitle)}“ frei. Noch etwa <b>${[...s.plan.fight,...s.plan.haul].reduce((a,x)=>a+x.runs,0)} Aufträge</b>.`;

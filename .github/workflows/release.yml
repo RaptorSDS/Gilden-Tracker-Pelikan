@@ -28,7 +28,7 @@ jobs:
           TAG: ${{ github.event.release.tag_name }}
         run: |
           if ($env:TAG -match '^v?(\d+\.\d+\.\d+)') { $v = $Matches[1]; $name = $env:TAG }
-          else { $v = '0.0.0'; $name = "dev-$($env:GITHUB_SHA.Substring(0,7))" }
+          else { $v = ([xml](Get-Content Directory.Build.props)).SelectSingleNode('//Version').InnerText; $name = "dev-$($env:GITHUB_SHA.Substring(0,7))" }
           "number=$v" >> $env:GITHUB_OUTPUT
           "name=$name" >> $env:GITHUB_OUTPUT
 
@@ -47,7 +47,7 @@ jobs:
           Start-Sleep 8
           $s = Invoke-RestMethod http://localhost:8699/api/state
           Stop-Process -Id $p.Id
-          if (-not $s.found -or $s.factions.Count -ne 3) { throw 'unexpected state' }
+          if (-not $s.found -or $s.factions.Count -ne 3 -or $s.version -ne '${{ steps.version.outputs.number }}') { throw 'unexpected state' }
 
       - name: Pack
         shell: pwsh

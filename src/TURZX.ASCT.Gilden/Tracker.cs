@@ -323,7 +323,7 @@ public class Tracker
             }
             return JsonSerializer.Serialize(new
             {
-                found, status, ready = Ready(), done = state.FinalDone, finalTitle = Rules.FinalTitle,
+                version = AppInfo.Version, releases = AppInfo.ReleasesUrl, found, status, ready = Ready(), done = state.FinalDone, finalTitle = Rules.FinalTitle,
                 factions = Rules.Factions.Select(f =>
                 {
                     int v = Value(f.Id);

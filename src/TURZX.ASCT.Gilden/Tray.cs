@@ -1,4 +1,5 @@
 #if WINDOWS
+using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
@@ -16,11 +17,14 @@ static class Tray
         using var menu = new ContextMenuStrip();
         _ = menu.Handle;   // created here so that the tracker's thread can hand messages over
         using Icon icon = DrawIcon();
-        using var tray = new NotifyIcon { Icon = icon, Text = "Gilden-Tracker Pelikan", ContextMenuStrip = menu, Visible = true };
+        using var tray = new NotifyIcon { Icon = icon, Text = "Gilden-Tracker Pelikan " + AppInfo.Version, ContextMenuStrip = menu, Visible = true };
         menu.Items.Add("Anzeigen", null, (_, _) => openPage());
         var auto = new ToolStripMenuItem("Mit Windows starten") { Checked = Autostart() };
         auto.Click += (_, _) => { SetAutostart(!auto.Checked); auto.Checked = Autostart(); };
         menu.Items.Add(auto);
+        menu.Items.Add(new ToolStripSeparator());
+        menu.Items.Add(new ToolStripMenuItem("Version " + AppInfo.Version) { Enabled = false });
+        menu.Items.Add("Neueste Version auf GitHub", null, (_, _) => OpenReleases());
         menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add("Beenden", null, (_, _) => Application.Exit());
         tray.DoubleClick += (_, _) => openPage();
@@ -32,6 +36,12 @@ static class Tray
         };
         Application.Run();
         tray.Visible = false;
+    }
+
+    static void OpenReleases()
+    {
+        try { using var _ = Process.Start(new ProcessStartInfo(AppInfo.ReleasesUrl) { UseShellExecute = true }); }
+        catch (System.ComponentModel.Win32Exception) { }   // no browser registered
     }
 
     static bool Autostart()

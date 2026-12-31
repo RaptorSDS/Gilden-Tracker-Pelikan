@@ -20,6 +20,9 @@ Made by **Tobias ([@RaptorSDS](https://github.com/RaptorSDS))**. Noncommercial u
 3. Start `TURZX.ASCT.Gilden.exe`. The overview opens at http://localhost:8643.
 4. To keep it running: right-click the tray icon, "Mit Windows starten" (start with Windows).
 
+**Update:** the running version is shown at the top of the overview and in the tray menu, next to a link to the latest release.
+The program does not check for updates by itself. To update, quit it, replace the exe and start it again.
+
 Options: `--game "D:\StarCitizen\LIVE"` (game folder), `--port`, `--data FOLDER`, `--no-browser`.
 
 ## Accuracy
